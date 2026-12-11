@@ -251,14 +251,14 @@ function renderProductCard(p, baseHref) {
     `<div class="product-desc-line"><span class="dot">·</span><span>${s}</span></div>`
   ).join('')
   const href = 'san-pham-chi-tiet.html?slug=' + p.slug
+  const brandChip = brand ? `<span class="chip chip-brand">${escAttr(brand.toUpperCase())}</span>` : ''
+  const catChip   = catName ? `<span class="chip chip-category">${escAttr(catName)}</span>` : ''
+  const hasTags   = brandChip || catChip
   return `
 <article class="product-card" data-category="${catSlug}">
   <div class="product-card-image">
-    <img src="${p.thumbnail_url || 'assets/no-image.svg'}" alt="${escAttr(p.name)}" loading="lazy" onerror="this.src='assets/no-image.svg'">
-    <div class="product-tags">
-      <div class="tag-group"><span class="chip chip-brand">${brand.toUpperCase()}</span></div>
-      <span class="chip chip-category">${catName}</span>
-    </div>
+    <img src="${escAttr(p.thumbnail_url || '/assets/no-image.svg')}" alt="${escAttr(p.name)}" loading="lazy" onerror="this.src='/assets/no-image.svg'">
+    ${hasTags ? `<div class="product-tags"><div class="tag-group">${brandChip}</div>${catChip}</div>` : ''}
   </div>
   <div class="product-card-content">
     <p class="product-name">${escAttr(p.name)}</p>
