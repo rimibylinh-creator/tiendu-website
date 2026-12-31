@@ -633,9 +633,13 @@ p { margin: 0; }
   border-radius: 999px;
   padding: 4px;
   width: fit-content;
+  max-width: 100%;
   margin: 0 auto 48px;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  scrollbar-width: none;
 }
+.tab-bar::-webkit-scrollbar { display: none; }
 .tab-btn {
   background: var(--color-bg-tab);
   border: none;
@@ -3511,6 +3515,9 @@ p { margin: 0; }
   /* Promo */
   .promo-slide-content { padding: 40px 24px; max-width: 100%; }
   .promo-slide-title { font-size: 22px; white-space: normal; }
+  /* Tab bar — scroll ngang, justify start trên màn nhỏ */
+  .tab-bar { justify-content: flex-start; width: 100%; max-width: 100%; }
+  .tab-btn { flex-shrink: 0; }
 }
 
 @media (max-width: 600px) {
@@ -3606,6 +3613,8 @@ p { margin: 0; }
   .promo-slide-content { padding: 28px 16px; }
   .promo-slide-title { font-size: 18px; }
   .promo-slide-text { font-size: 13px; }
+  /* Tab bar — thu nhỏ font trên điện thoại nhỏ */
+  .tab-btn { font-size: 12px; padding: 8px 12px; letter-spacing: 0.8px; }
 }
 
 /* ============================================================

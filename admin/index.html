@@ -1405,7 +1405,7 @@ tr.p-selected td{background:#fffbea}
           <label class="upload-btn" id="vd_upload_btn" title="Tải video lên" style="display:inline-flex;align-items:center;justify-content:center"><i data-lucide="video" style="width:16px;height:16px;stroke-width:2;pointer-events:none"></i><input type="file" accept="video/mp4,video/quicktime,video/webm" hidden onchange="uploadVideoFile(this)"></label>
         </div>
         <span class="fnote upload-progress" id="vd_upload_note"></span>
-        <span class="fnote" id="vd_url_hint">Nên quay dọc 9:16, MP4 (H.264), ≤ 60 giây, tối đa 50MB. Thumbnail + thời lượng sẽ tự lấy từ video.</span>
+        <span class="fnote" id="vd_url_hint">Nên quay dọc 9:16, MP4 (H.264), ≤ 60 giây, tối đa 100MB. Thumbnail + thời lượng sẽ tự lấy từ video.</span>
       </div>
       <div class="fg">
         <label class="flabel">Ảnh bìa dọc (9:16)</label>
@@ -3865,7 +3865,7 @@ function vdSourceChange() {
     youtube: 'https://www.youtube.com/shorts/xxxxxxxxxxx', tiktok: 'https://www.tiktok.com/@ototiendu/video/1234567890', facebook: 'https://www.facebook.com/reel/1234567890'
   }[src])
   document.getElementById('vd_url_hint').textContent = isFile
-    ? 'Nên quay dọc 9:16, MP4 (H.264), ≤ 60 giây, tối đa 50MB. Thời lượng + ảnh bìa sẽ tự lấy từ video.'
+    ? 'Nên quay dọc 9:16, MP4 (H.264), ≤ 60 giây, tối đa 100MB. Thời lượng + ảnh bìa sẽ tự lấy từ video.'
     : (src === 'youtube' ? 'Ảnh bìa tự lấy từ YouTube nếu để trống. Điền thời lượng (giây) để Google hiển thị đủ thông tin.'
       : src === 'tiktok' ? 'Dán link đầy đủ có dạng …/video/<số> (link rút gọn vm.tiktok.com không dùng được). Cần tải ảnh bìa lên.'
       : 'Video phải để chế độ Công khai. Cần tải ảnh bìa lên.')
@@ -3915,7 +3915,7 @@ async function uploadVideoFile(input) {
   const file = input.files[0]; input.value = ''
   if (!file) return
   const note = document.getElementById('vd_upload_note')
-  if (file.size > 50 * 1024 * 1024) { note.textContent = `File ${(file.size/1048576).toFixed(0)}MB — vượt 50MB, hãy nén lại`; toast('Video vượt 50MB', 'err'); return }
+  if (file.size > 100 * 1024 * 1024) { note.textContent = `File ${(file.size/1048576).toFixed(0)}MB — vượt 100MB, hãy nén lại`; toast('Video vượt 100MB', 'err'); return }
   note.textContent = 'Đang tải video lên...'
   try {
     const url = await vdUploadBlob(`files/${Date.now()}-${vdSafeName(file.name)}`, file, file.type || 'video/mp4')

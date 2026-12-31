@@ -41,10 +41,11 @@ drop policy if exists "allow all videos" on public.videos;
 create policy "allow all videos" on public.videos for all using (true) with check (true);
 
 -- Storage bucket công khai chứa file video + ảnh bìa (admin upload trực tiếp)
--- Giới hạn 50MB/file (gói Free của Supabase). Nên nén mp4 H.264, dọc 9:16, ≤ 60 giây.
+-- Giới hạn 100MB/file. Lưu ý: gói Free của Supabase chặn cứng 50MB/file ở cấp project
+-- (Storage → Settings → Global file size limit) — cần gói Pro để nâng mức đó lên ≥ 100MB.
 insert into storage.buckets (id, name, public, file_size_limit)
-values ('videos', 'videos', true, 52428800)
-on conflict (id) do update set public = true, file_size_limit = 52428800;
+values ('videos', 'videos', true, 104857600)
+on conflict (id) do update set public = true, file_size_limit = 104857600;
 
 drop policy if exists "videos public read" on storage.objects;
 create policy "videos public read" on storage.objects
